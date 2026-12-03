@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Laporan - ADUIN Verifikator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261124142224">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="dashboard-body">
+
+  <div class="dashboard-wrapper">
+
+    <!-- SIDEBAR KIRI -->
+    <aside class="sidebar-blue" id="sidebarBlue">
+      <div class="sidebar-top">
+        <a href="index.html" class="sidebar-brand" aria-label="ADUIN, kembali ke dashboard">
+          <span class="sidebar-brand-icon" aria-hidden="true"><i class="fa-solid fa-building-columns"></i></span>
+          <span>
+            <h1 class="sidebar-brand-title">ADUIN</h1>
+            <p class="sidebar-brand-subtitle">Facility Reporting</p>
+          </span>
+        </a>
+
+      <nav class="sidebar-nav" aria-label="Menu utama verifikator">
+          <a href="index.html" class="nav-link"><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i><span>Dashboard</span></a>
+          <a href="riwayat.html" class="nav-link active"><i class="fa-solid fa-list" aria-hidden="true"></i><span>Daftar Laporan</span></a>
+          <a href="laporan-pusat.html" class="nav-link" aria-current="page"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i><span>Diteruskan ke Pusat</span></a>
+          <a href="statistik.html" class="nav-link"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i><span>Statistik</span></a>
+          <a href="kelola_teknisi.html" class="nav-link"><i class="fa-solid fa-users" aria-hidden="true"></i><span>Kelola Teknisi</span></a>
+          <a href="kelola_sarpras.html" class="nav-link"><i class="fa-solid fa-warehouse" aria-hidden="true"></i><span>Kelola Sarpras</span></a>
+          <a href="../pengaturan.html" class="nav-link"><i class="fa-solid fa-gear" aria-hidden="true"></i><span>Pengaturan</span></a>
+        </nav>
+      </div>
+
+      <!-- Profil Bawah -->
+      <div class="sidebar-bottom">
+        <div class="sidebar-user-card">
+          <div class="user-avatar-sm role-verifikator" aria-hidden="true">MA</div>
+          <div class="sidebar-user-info">
+            <h4 class="sidebar-user-name">Mungki Astiningrum, S.T., M.Kom.</h4>
+            <p class="sidebar-user-role">Kepala Jurusan</p>
+          </div>
+        </div>
+        <a href="../login.html" class="btn-logout">
+          <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+          <span>Keluar</span>
+        </a>
+      </div>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+      <header class="content-header">
+        <div>
+          <span class="header-breadcrumb">Verifikator / <strong>Daftar Laporan</strong></span>
+          <h1 class="header-title">Daftar Laporan</h1>
+        </div>
+        <div class="header-actions">
+            <!-- 1. Tombol Inbox / Reminder Pusat (Dengan Dropdown) -->
+            <div class="inbox-wrapper">
+              <button class="btn-inbox-reminder" id="btn-reminder" title="Laporan mengendap > 3 hari">
+                <i class="fa-regular fa-envelope"></i>
+                <span class="inbox-badge" id="inbox-badge-count">0</span>
+              </button>
+              
+              <!-- Kotak Pop-up Dropdown -->
+              <div class="inbox-dropdown hidden" id="inbox-dropdown">
+                <div class="inbox-header">Perlu follow-up ke Pusat</div>
+                <div class="inbox-list" id="inbox-list">
+                  <!-- Data laporan akan dimasukkan lewat JavaScript -->
+                </div>
+              </div>
+            </div>
+            <!-- 2. Badge Sesi Aktif Kajur (JANGAN LUPA INI DIMASUKKAN LAGI) -->
+            <div class="session-badge">
+              <span class="dot"></span> Sesi Aktif Kajur
+            </div>
+
+          </div>
+      </header>
+
+      <main class="content-body">
+        <!-- FILTER STATUS DAN RENTANG TANGGAL -->
+        <section class="report-filter-card glass-card" id="reportFilterCard" aria-label="Filter daftar laporan">
+          <div class="report-filter-bar" id="reportFilterBar">
+            <div class="filter-pills" id="filterPills" role="group" aria-label="Filter status laporan">
+              <button type="button" class="filter-pill active" data-filter="Semua" aria-pressed="true">Semua</button>
+              <button type="button" class="filter-pill" data-filter="Menunggu Verifikasi" aria-pressed="false">Menunggu Verifikasi</button>
+              <button type="button" class="filter-pill" data-filter="Diteruskan ke Pusat" aria-pressed="false">Diteruskan ke Pusat</button>
+              <button type="button" class="filter-pill" data-filter="Dalam Perbaikan" aria-pressed="false">Dalam Perbaikan</button>
+              <button type="button" class="filter-pill" data-filter="Menunggu Review Hasil" aria-pressed="false">Menunggu Review Hasil</button>
+              <button type="button" class="filter-pill" data-filter="Selesai" aria-pressed="false">Selesai</button>
+              <button type="button" class="filter-pill" data-filter="Ditolak" aria-pressed="false">Ditolak</button>
+            </div>
+            <div class="report-filter-control" id="reportFilterControl">
+              <button type="button" class="report-filter-toggle" id="btnDateFilter" aria-label="Filter tanggal" title="Filter"
+                aria-controls="dateFilterPanel" aria-expanded="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M4 6h16M7 12h10m-7 6h4" />
+                  <circle cx="8" cy="6" r="2" />
+                  <circle cx="15" cy="12" r="2" />
+                  <circle cx="12" cy="18" r="2" />
+                </svg>
+                <span class="report-filter-dot" id="dateFilterDot" aria-hidden="true"></span>
+              </button>
+              <div class="report-date-panel hidden" id="dateFilterPanel" role="dialog" aria-labelledby="dateFilterTitle">
+                <h2 id="dateFilterTitle">Rentang tanggal laporan</h2>
+                <div class="report-date-presets" role="group" aria-label="Preset rentang tanggal">
+                  <button type="button" data-date-preset="7" aria-pressed="false">7 hari terakhir</button>
+                  <button type="button" data-date-preset="30" aria-pressed="false">30 hari terakhir</button>
+                  <button type="button" data-date-preset="month" aria-pressed="false">Bulan ini</button>
+                  <button type="button" data-date-preset="all" aria-pressed="false">Semua</button>
+                </div>
+                <div class="report-date-inputs">
+                  <label><span>Dari</span><input type="date" id="dateFilterFrom"></label>
+                  <label><span>Sampai</span><input type="date" id="dateFilterTo"></label>
+                </div>
+                <p class="report-date-error hidden" id="dateFilterError" role="alert"></p>
+                <div class="report-date-actions">
+                  <button type="button" class="btn btn-ghost" id="btnDateFilterReset">Atur ulang</button>
+                  <button type="button" class="btn" id="btnDateFilterApply">Terapkan</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="report-active-filter report-focus-filter hidden" id="focusReportBanner" aria-live="polite">
+          <span class="report-active-label">Menampilkan laporan #<span id="focusReportNumber"></span></span>
+          <a class="report-focus-close" href="riwayat.html" aria-label="Kembali ke daftar laporan" title="Kembali ke daftar laporan">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </a>
+          <a class="btn btn-ghost report-focus-reset" href="riwayat.html">Lihat semua laporan</a>
+        </div>
+
+        <div class="report-active-filter hidden" id="activeDateFilter" aria-live="polite">
+          <span class="report-active-label">Filter aktif</span>
+          <span class="report-active-chip"><i class="fa-regular fa-calendar" aria-hidden="true"></i><span id="activeDateFilterText"></span></span>
+          <button type="button" id="btnClearDateFilter" aria-label="Hapus filter tanggal" title="Hapus filter tanggal">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <!-- LIST KARTU LAPORAN -->
+        <div id="riwayatList" class="riwayat-list">
+          <!-- Diisi via JS -->
+        </div>
+        <nav class="report-pagination glass-card hidden" id="reportPagination" aria-label="Pagination daftar laporan"></nav>
+      </main>
+    </div>
+  </div>
+  <!-- MODAL DETAIL PENGADUAN -->
+  <div id="modalDetailPengaduan" class="modal-overlay hidden" onclick="tutupMod()">
+    <div class="modal-box modal-box-scroll report-detail-modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="detailJudul">Judul Laporan</h3>
+          <span class="modal-subtitle" id="detailId">#ID</span>
+        </div>
+        <button type="button" class="modal-close" onclick="tutupDetail()">✕</button>
+      </div>
+      <div class="modal-body" style="font-size: 13px;">
+        <p><strong>Pelapor:</strong> <span id="detailPelapor">-</span></p>
+        <p><strong>Lokasi:</strong> <span id="detailLokasi">-</span></p>
+        <p><strong>Kategori:</strong> <span id="detailKategori">-</span></p>
+        <p><strong>Status:</strong> <span id="detailStatus">-</span></p>
+        <p id="detailVerifikasi">-</p>
+        <p><strong>Tanggal:</strong> <span id="detailTanggal">-</span></p>
+        <div style="margin-top: 12px; padding: 12px; background: #f8fafc; border-radius: 8px;">
+          <strong>Deskripsi:</strong><br>
+          <span id="detailDeskripsi">-</span>
+        </div>
+        <!-- UNTUK FOTO (galeri multi foto) -->
+        <div id="detailFotoContainer" style="display:none; margin-top:12px;">
+          <strong>Foto Bukti Kerusakan:</strong>
+          <div id="detailFotoGrid" class="gallery-thumb-grid" style="max-width:100%; margin-top:8px;"></div>
+        </div>
+        
+        <!-- hasil kerja teknisi -->
+        <div id="detailHasil"
+          style="display:none; margin-top:12px; padding:12px; background:#fffbeb; border-radius:8px;"></div>
+
+        <!-- riwayat perubahan status -->
+        <div style="margin-top:14px;">
+          <strong>Riwayat Perubahan Status</strong>
+          <div id="detailChangeLog" style="margin-top:8px;"></div>
+        </div>
+      </div>
+      <div class="modal-footer" id="detailFooter"
+        style="display:none; margin-top:15px; border-top:1px solid #eee; padding-top:15px;">
+        <p style="font-size:12px; color:#64748b; margin-bottom:10px;">
+          Laporan ini ditangani UPA PP Pusat. Ubah status setelah penanganan di pusat selesai.
+        </p>
+        <button type="button" id="btnSelesaiPusat" class="btn btn-success" style="width:100%;">
+          <i class="fa-solid fa-check"></i> Tandai Selesai (UPA PP Pusat)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL AKSI STATUS -->
+  <div id="modalAksiStatus" class="modal-overlay hidden" onclick="tutupModalAksi()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="aksiTitle">Aksi</h3>
+          <span class="modal-subtitle" id="aksiTarget">#ID</span>
+        </div>
+        <button type="button" class="modal-close" onclick="tutupModalAksi()">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <p class="modal-text" id="aksiDesc"></p>
+
+        <div class="form-group">
+          <label class="form-label" id="aksiLabel">Alasan:</label>
+          <textarea id="aksiAlasan" rows="3" class="glass-input"></textarea>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" onclick="tutupModalAksi()">Batal</button>
+        <button type="button" id="btnAksiKonfirmasi" class="btn btn-danger"
+          onclick="konfirmasiAksi()">Konfirmasi</button>
+      </div>
+    </div>
+  </div>
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/api.js?v=20261124142224"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/verifikator.js?v=20261126091118"></script>
+  <script src="../assets/js/notifikasi.js?v=20261126091118"></script>
+</body>
+
+</html>

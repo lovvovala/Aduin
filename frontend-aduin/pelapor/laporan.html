@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kirim laporan kerusakan fasilitas kampus melalui ADUIN.">
+  <title>Buat Laporan - ADUIN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/gallery.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="dashboard-body">
+  <div class="dashboard-wrapper">
+    <aside class="sidebar-blue" aria-label="Navigasi pelapor">
+      <div class="sidebar-top">
+        <a href="index.html" class="sidebar-brand" aria-label="ADUIN, kembali ke dashboard">
+          <span class="sidebar-brand-icon" aria-hidden="true"><i class="fa-solid fa-building-columns"></i></span>
+          <span><span class="sidebar-brand-title">ADUIN</span><span class="sidebar-brand-subtitle">Facility
+              Reporting</span></span>
+        </a>
+        <nav class="sidebar-nav" aria-label="Menu utama">
+          <a href="index.html" class="nav-link"><i class="fa-solid fa-table-cells-large"
+              aria-hidden="true"></i><span>Dashboard</span></a>
+          <a href="laporan.html" class="nav-link active" aria-current="page"><i class="fa-solid fa-plus"
+              aria-hidden="true"></i><span>Buat Laporan</span></a>
+          <a href="daftar_laporan.html" class="nav-link"><i class="fa-solid fa-list" aria-hidden="true"></i><span>Daftar
+              Laporan</span></a>
+          <a href="../pengaturan.html?role=pelapor" class="nav-link"><i class="fa-solid fa-gear"
+              aria-hidden="true"></i><span>Pengaturan</span></a>
+        </nav>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="sidebar-user-card">
+          <span data-profile-initials class="user-avatar-sm" aria-hidden="true">RN</span>
+          <div class="sidebar-user-info">
+            <p data-profile-name class="sidebar-user-name">Rachmah Nur Chotimah</p>
+            <p class="sidebar-user-role">Mahasiswa</p>
+          </div>
+        </div>
+        <a href="../login.html" class="btn-logout"><i class="fa-solid fa-right-from-bracket"
+            aria-hidden="true"></i><span>Keluar</span></a>
+      </div>
+    </aside>
+
+    <div class="main-content">
+      <header class="content-header">
+        <div>
+          <span class="header-breadcrumb">Pelaporan fasilitas / <strong>Buat Laporan</strong></span>
+          <h1 class="header-title">Buat Laporan</h1>
+          <p class="header-subtitle">Sampaikan kerusakan fasilitas agar dapat segera ditindaklanjuti.</p>
+        </div>
+      </header>
+      <main class="content-body">
+        <section class="glass-card form-card-clean" aria-labelledby="report-form-title">
+          <div class="form-header-box">
+            <h2 id="report-form-title" class="form-title">Laporan kerusakan baru</h2>
+            <p class="form-guide-text">Lengkapi detail kerusakan fasilitas kampus di bawah ini.</p>
+          </div>
+
+          <form id="report-form" class="form-fields-wrap">
+            <div class="chart-grid">
+              <div class="form-group-item">
+                <label class="form-label" for="report-room">Lokasi Kerusakan</label>
+                <select id="report-room" name="room" required class="glass-input">
+                  <option value="">Pilih lokasi kerusakan</option>
+                </select>
+              </div>
+              <div class="form-group-item">
+                <label class="form-label" for="report-category">Fasilitas yang Rusak</label>
+                <select id="report-category" name="category" required class="glass-input">
+                  <option value="">Pilih fasilitas yang rusak</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group-item">
+              <label class="form-label" for="report-date">Waktu laporan</label>
+              <input id="report-date" type="text" readonly class="glass-input">
+              <span class="text-muted">Waktu diisi otomatis saat laporan dibuat.</span>
+            </div>
+
+            <div class="form-group-item">
+              <label class="form-label" for="report-description">Deskripsi kerusakan</label>
+              <textarea id="report-description" name="description" rows="4" required minlength="5" class="glass-input"
+                placeholder="Jelaskan kerusakan, lokasi spesifik, dan tingkat urgensinya."></textarea>
+            </div>
+
+            <div class="form-group-item">
+              <span class="form-label">Foto kerusakan (opsional)</span>
+              <div id="photo-dropzone" class="glass-card">
+                <p>Seret dan letakkan foto di sini.</p>
+                <p class="text-muted">Format PNG atau JPG, maksimal 10 MB. Maksimal 5 foto.</p>
+                <input id="report-photo" type="file" accept="image/png,image/jpeg" multiple class="hidden">
+                <button id="choose-report-photo" type="button" class="btn btn-ghost">Pilih foto</button>
+                <ul id="photo-preview-list" class="aduin-uploader__list gallery-upload-grid"></ul>
+                <p id="photo-feedback" class="text-muted" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div id="report-feedback" class="alert-box hidden" role="status" aria-live="polite"></div>
+            <div class="action-group">
+              <a href="daftar_laporan.html" class="btn btn-ghost">Batal</a>
+              <button type="submit" class="btn btn-success">Kirim Laporan</button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/gallery.js"></script>
+  <script src="pelapor.js"></script>
+</body>
+
+</html>

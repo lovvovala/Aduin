@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Notifikasi perkembangan laporan fasilitas ADUIN.">
+  <title>Notifikasi - ADUIN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/notifikasi_pelapor.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-body">
+  <div class="dashboard-wrapper">
+    <aside class="sidebar-blue" id="sidebarBlue">
+      <div class="sidebar-top">
+        <a href="index.html" class="sidebar-brand" aria-label="ADUIN, kembali ke dashboard">
+          <span class="sidebar-brand-icon" aria-hidden="true"><i class="fa-solid fa-building-columns"></i></span>
+          <span><span class="sidebar-brand-title">ADUIN</span><span class="sidebar-brand-subtitle">Facility Reporting</span></span>
+        </a>
+        <nav class="sidebar-nav" aria-label="Menu utama">
+          <a href="index.html" class="nav-link"><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i><span>Dashboard</span></a>
+          <a href="laporan.html" class="nav-link"><i class="fa-solid fa-plus" aria-hidden="true"></i><span>Buat Laporan</span></a>
+          <a href="daftar_laporan.html" class="nav-link"><i class="fa-solid fa-list" aria-hidden="true"></i><span>Daftar Laporan</span></a>
+          <a href="../pengaturan.html?role=pelapor" class="nav-link"><i class="fa-solid fa-gear" aria-hidden="true"></i><span>Pengaturan</span></a>
+        </nav>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="sidebar-user-card">
+          <span data-profile-initials class="user-avatar-sm" aria-hidden="true">RN</span>
+          <div class="sidebar-user-info">
+            <p data-profile-name class="sidebar-user-name">Rachmah Nur Chotimah</p>
+            <p class="sidebar-user-role">Mahasiswa</p>
+          </div>
+        </div>
+        <a href="../login.html" class="btn-logout"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i><span>Keluar</span></a>
+      </div>
+    </aside>
+
+    <div class="main-content">
+      <header class="content-header">
+        <div>
+          <span class="header-breadcrumb">Pelaporan fasilitas / <strong>Notifikasi</strong></span>
+          <h1 class="header-title">Notifikasi</h1>
+          <p class="header-subtitle">Informasi terbaru tentang laporan fasilitasmu.</p>
+        </div>
+        <span class="status-badge status-badge-success">Pelapor aktif</span>
+      </header>
+      <main class="content-body">
+        <section id="notifications-page" class="glass-card" aria-label="Daftar notifikasi">
+          <div class="reporter-notification-heading">
+            <h2>Semua notifikasi</h2>
+            <button type="button" id="notifications-page-read-all" class="reporter-notification-read-all">Tandai semua dibaca</button>
+          </div>
+          <div class="reporter-notification-tabs" role="tablist" aria-label="Filter notifikasi">
+            <button type="button" role="tab" aria-selected="true" data-notifications-tab="semua">Semua</button>
+            <button type="button" role="tab" aria-selected="false" data-notifications-tab="belum">Belum dibaca</button>
+          </div>
+          <div id="notifications-page-list" class="reporter-notification-list" aria-live="polite" aria-busy="true"></div>
+          <button type="button" id="notifications-page-more" class="btn btn-ghost" hidden>Muat lebih banyak</button>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/notifikasi_pelapor.js"></script>
+</body>
+</html>

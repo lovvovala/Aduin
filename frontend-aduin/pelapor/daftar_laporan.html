@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Riwayat dan status semua laporan fasilitas ADUIN.">
+  <title>Daftar Laporan - ADUIN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-body">
+  <div class="dashboard-wrapper">
+    <aside class="sidebar-blue" id="sidebarBlue"> 
+      <div class="sidebar-top">
+        <a href="index.html" class="sidebar-brand" aria-label="ADUIN, kembali ke dashboard">
+          <span class="sidebar-brand-icon" aria-hidden="true"><i class="fa-solid fa-building-columns"></i></span>
+          <span><span class="sidebar-brand-title">ADUIN</span><span class="sidebar-brand-subtitle">Facility Reporting</span></span>
+        </a>
+        <nav class="sidebar-nav" aria-label="Menu utama">
+          <a href="index.html" class="nav-link"><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i><span>Dashboard</span></a>
+          <a href="laporan.html" class="nav-link"><i class="fa-solid fa-plus" aria-hidden="true"></i><span>Buat Laporan</span></a>
+          <a href="daftar_laporan.html" class="nav-link active" aria-current="page"><i class="fa-solid fa-list" aria-hidden="true"></i><span>Daftar Laporan</span></a>
+          <a href="../pengaturan.html?role=pelapor" class="nav-link"><i class="fa-solid fa-gear" aria-hidden="true"></i><span>Pengaturan</span></a>
+        </nav>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="sidebar-user-card">
+          <span data-profile-initials class="user-avatar-sm" aria-hidden="true">RN</span>
+          <div class="sidebar-user-info"><p data-profile-name class="sidebar-user-name">Rachmah Nur Chotimah</p><p class="sidebar-user-role">Mahasiswa</p></div>
+        </div>
+        <a href="../login.html" class="btn-logout"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i><span>Keluar</span></a>
+      </div>
+    </aside>
+
+    <div class="main-content">
+      <header class="content-header">
+        <div>
+          <span class="header-breadcrumb">Pelaporan fasilitas / <strong>Daftar Laporan</strong></span>
+          <h1 class="header-title">Daftar Laporan</h1>
+          <p class="header-subtitle">Lacak riwayat dan status laporan kerusakan yang sudah kamu kirim.</p>
+        </div>
+        <div class="page-actions">
+          <label class="search-control">
+            <span class="sr-only">Cari laporan</span>
+            <input type="search" id="reportSearchInput" class="glass-input"
+              placeholder="Cari ID, judul, lokasi, atau kategori...">
+          </label>
+          <a href="laporan.html" class="btn btn-success">Buat Laporan Baru</a>
+        </div>
+      </header>
+      <main class="content-body">
+        <section class="glass-card" aria-labelledby="history-title">
+          <div class="card-header">
+            <div>
+              <h2 id="history-title" class="card-title">Riwayat laporan</h2>
+              <p class="card-subtitle">Pilih status untuk menyaring laporan.</p>
+            </div>
+          </div>
+          <div class="filter-pills" role="group" aria-label="Filter status laporan">
+            <button type="button" data-report-filter="all" class="filter-pill active" aria-pressed="true">Semua</button>
+            <button type="button" data-report-filter="Menunggu Verifikasi" class="filter-pill" aria-pressed="false">Menunggu verifikasi</button>
+            <button type="button" data-report-filter="Diproses" class="filter-pill" aria-pressed="false">Diproses</button>
+            <button type="button" data-report-filter="Selesai" class="filter-pill" aria-pressed="false">Selesai</button>
+            <button type="button" data-report-filter="Dikembalikan ke Pelapor" class="filter-pill" aria-pressed="false">Dikembalikan</button>
+          </div>
+          <p id="reportSearchResult" class="filter-result" aria-live="polite"></p>
+        </section>
+        <section id="reports-list" class="riwayat-list" aria-label="Daftar laporan" aria-live="polite"></section>
+        <nav id="reportPagination" class="report-pagination hidden" aria-label="Navigasi halaman laporan"></nav>
+      </main>
+    </div>
+  </div>
+   
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="pelapor.js"></script>
+</body>
+</html>

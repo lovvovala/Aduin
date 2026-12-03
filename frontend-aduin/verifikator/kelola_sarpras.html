@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelola Sarpras - ADUIN Verifikator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="dashboard-body">
+
+  <div class="dashboard-wrapper">
+
+    <!-- SIDEBAR KIRI -->
+    <aside class="sidebar-blue" id="sidebarBlue">
+      <div class="sidebar-top">
+        <a href="index.html" class="sidebar-brand">
+          <div class="sidebar-brand-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 9h.01M15 9h.01"></path>
+            </svg>
+          </div>
+          <div>
+            <h1 class="sidebar-brand-title">ADUIN</h1>
+            <p class="sidebar-brand-subtitle">Facility Reporting</p>
+          </div>
+        </a>
+
+        <nav class="sidebar-nav" aria-label="Menu utama verifikator">
+          <a href="index.html" class="nav-link"><i class="fa-solid fa-table-cells-large"
+              aria-hidden="true"></i><span>Dashboard</span></a>
+          <a href="riwayat.html" class="nav-link"><i class="fa-solid fa-list" aria-hidden="true"></i><span>Daftar
+              Laporan</span></a>
+          <a href="laporan-pusat.html" class="nav-link" aria-current="page"><i class="fa-solid fa-paper-plane"
+              aria-hidden="true"></i><span>Diteruskan ke Pusat</span></a>
+          <a href="statistik.html" class="nav-link"><i class="fa-solid fa-chart-simple"
+              aria-hidden="true"></i><span>Statistik</span></a>
+          <a href="kelola_teknisi.html" class="nav-link"><i class="fa-solid fa-users"
+              aria-hidden="true"></i><span>Kelola Teknisi</span></a>
+          <a href="kelola_sarpras.html" class="nav-link active"><i class="fa-solid fa-warehouse"
+              aria-hidden="true"></i><span>Kelola Sarpras</span></a>
+          <a href="../pengaturan.html" class="nav-link"><i class="fa-solid fa-gear"
+              aria-hidden="true"></i><span>Pengaturan</span></a>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-user-card">
+          <div class="user-avatar-sm role-verifikator">MA</div>
+          <div class="sidebar-user-info">
+            <h4 class="sidebar-user-name">Mungki Astiningrum, S.T., M.Kom.</h4>
+            <p class="sidebar-user-role">Kepala Jurusan</p>
+          </div>
+        </div>
+        <a href="../login.html" class="btn-logout">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          <span>Keluar</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+      <header class="content-header">
+        <div>
+          <span class="header-breadcrumb">Verifikator / <strong>Kelola Sarpras</strong></span>
+          <h1 class="header-title">Kelola Sarpras</h1>
+        </div>
+      </header>
+
+      <main class="content-body">
+        <div class="glass-card"
+          style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:18px 24px;">
+          <div>
+            <h2 class="card-title" style="margin:0;">Daftar Sarana & Prasarana</h2>
+            <p class="card-subtitle">Kelola master data fasilitas untuk pelaporan.</p>
+          </div>
+          <div class="page-actions">
+            <label class="search-control">
+              <span class="sr-only">Cari sarana dan prasarana</span>
+              <input type="search" id="sarprasSearchInput" class="glass-input"
+                placeholder="Cari nama atau deskripsi sarpras...">
+            </label>
+            <button type="button" class="btn btn-success" onclick="bukaModalFasilitas()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+              Tambah Sarpras
+            </button>
+          </div>
+        </div>
+        <p id="sarprasSearchResult" class="filter-result" aria-live="polite"></p>
+
+        <div class="glass-card" style="padding:0;overflow:hidden;">
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th class="text-center" style="width:60px;">No</th>
+                  <th style="width:30%;">Nama Sarpras</th>
+                  <th>Deskripsi / Keterangan</th>
+                  <th class="text-right" style="width:100px;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tabelFasilitasBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL TAMBAH / EDIT -->
+  <div id="modalFasilitas" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="modalFasilitasTitle">Tambah Sarpras</h3>
+          <span class="modal-subtitle">Lengkapi data di bawah</span>
+        </div>
+        <button type="button" class="modal-close" onclick="tutupModalFasilitas()">✕</button>
+      </div>
+
+      <form id="formFasilitas" onsubmit="simpanFasilitas(event)" class="modal-body">
+        <input type="hidden" id="fasilitasId" />
+
+        <div class="form-group">
+          <label class="form-label" for="namaFasilitas">Nama Sarpras *</label>
+          <input type="text" id="namaFasilitas" class="glass-input" placeholder="Contoh: Ruang Kelas Teori 1" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="deskripsiFasilitas">Deskripsi / Keterangan</label>
+          <textarea id="deskripsiFasilitas" rows="3" class="glass-input"
+            placeholder="Contoh: Gedung TI Lt. 5, kapasitas 40 orang..."></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" onclick="tutupModalFasilitas()">Batal</button>
+          <button type="submit" class="btn btn-success">Simpan Data</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Urutan script penting. Samakan nama config.js / api.js dengan halaman lain -->
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/kelola_sarpras.js"></script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Statistik - ADUIN Verifikator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="dashboard-body">
+
+  <div class="dashboard-wrapper">
+
+    <!-- SIDEBAR KIRI -->
+    <aside class="sidebar-blue" id="sidebarBlue">
+      <div class="sidebar-top">
+        <a href="index.html" class="sidebar-brand">
+          <div class="sidebar-brand-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 9h.01M15 9h.01">
+              </path>
+            </svg>
+          </div>
+          <div>
+            <h1 class="sidebar-brand-title">ADUIN</h1>
+            <p class="sidebar-brand-subtitle">Facility Reporting</p>
+          </div>
+        </a>
+
+        <nav class="sidebar-nav" aria-label="Menu utama verifikator">
+          <a href="index.html" class="nav-link"><i class="fa-solid fa-table-cells-large"
+              aria-hidden="true"></i><span>Dashboard</span></a>
+          <a href="riwayat.html" class="nav-link"><i class="fa-solid fa-list" aria-hidden="true"></i><span>Daftar
+              Laporan</span></a>
+          <a href="laporan-pusat.html" class="nav-link" aria-current="page"><i class="fa-solid fa-paper-plane"
+              aria-hidden="true"></i><span>Diteruskan ke Pusat</span></a>
+          <a href="statistik.html" class="nav-link active"><i class="fa-solid fa-chart-simple"
+              aria-hidden="true"></i><span>Statistik</span></a>
+          <a href="kelola_teknisi.html" class="nav-link"><i class="fa-solid fa-users"
+              aria-hidden="true"></i><span>Kelola Teknisi</span></a>
+          <a href="kelola_sarpras.html" class="nav-link"><i class="fa-solid fa-warehouse"
+              aria-hidden="true"></i><span>Kelola Sarpras</span></a>
+          <a href="../pengaturan.html" class="nav-link"><i class="fa-solid fa-gear"
+              aria-hidden="true"></i><span>Pengaturan</span></a>
+        </nav>
+      </div>
+
+      <!-- Profil Bawah -->
+      <div class="sidebar-bottom">
+        <div class="sidebar-user-card">
+          <!-- Ada class role-verifikator biar warnanya orange -->
+          <div class="user-avatar-sm role-verifikator">MA</div>
+          <div class="sidebar-user-info">
+            <h4 class="sidebar-user-name">Mungki Astiningrum, S.T., M.Kom.</h4>
+            <p class="sidebar-user-role">Kepala Jurusan</p>
+          </div>
+        </div>
+        <a href="../login.html" class="btn-logout">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          <span>Keluar</span>
+        </a>
+      </div>
+    </aside>
+
+
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+      <header class="content-header">
+        <div>
+          <span class="header-breadcrumb">Verifikator / <strong>Statistik</strong></span>
+          <h1 class="header-title">Statistik & Analisis</h1>
+        </div>
+        <span class="status-badge status-badge-success">● Sesi Aktif Kajur</span>
+      </header>
+
+      <main class="content-body">
+        <!-- 4 KARTU METRIK -->
+        <section class="metric-grid">
+          <div class="glass-card metric-card">
+            <span class="metric-label">Total Laporan</span>
+            <strong class="metric-value" id="statTotal">48 Tiket</strong>
+            <span class="metric-note">↑ +14.2% dari bulan lalu</span>
+          </div>
+          <div class="glass-card metric-card">
+            <span class="metric-label">Tingkat Resolusi</span>
+            <strong class="metric-value" id="statResolusi">91.8%</strong>
+            <span class="metric-note">Target Sarpras tercapai</span>
+          </div>
+          <div class="glass-card metric-card">
+            <span class="metric-label">Rata-rata Penanganan</span>
+            <strong class="metric-value" id="statRata">1.4 Hari</strong>
+            <span class="metric-note">Per perbaikan</span>
+          </div>
+          <div class="glass-card metric-card">
+            <span class="metric-label">Respon Verifikasi</span>
+            <strong class="metric-value" id="statRespon">35 Menit</strong>
+            <span class="metric-note">Disposisi cepat Kajur</span>
+          </div>
+        </section>
+
+        <section class="glass-card report-summary-card" id="ringkasanLaporanCard" aria-live="polite">
+          <div class="report-summary-header">
+            <div>
+              <h2 class="card-title">Ringkasan laporan</h2>
+              <p class="card-subtitle">Seluruh laporan yang telah dikirim pelapor</p>
+            </div>
+            <div class="report-summary-total">
+              <span>Total laporan</span>
+              <strong id="ringkasanTotal"><span class="report-skeleton-line" aria-hidden="true" style="display:inline-block;width:3ch;height:1em;margin:0;vertical-align:middle;"></span></strong>
+            </div>
+          </div>
+          <div class="report-summary-grid" id="ringkasanGrid" aria-busy="true">
+            <div class="report-summary-item summary-yellow" aria-hidden="true">
+              <span class="report-summary-item-head"><span class="report-summary-icon"><i class="fa-solid fa-hourglass-half"></i></span><span>Menunggu Verifikasi</span></span>
+              <strong class="report-summary-count"><span class="report-skeleton-line" style="display:inline-block;width:2ch;height:1em;margin:0;vertical-align:middle;"></span></strong>
+              <span class="report-summary-percent"><span class="report-skeleton-line" style="display:inline-block;width:4ch;height:1em;margin:0;vertical-align:middle;"></span></span>
+            </div>
+            <div class="report-summary-item summary-purple" aria-hidden="true">
+              <span class="report-summary-item-head"><span class="report-summary-icon"><i class="fa-solid fa-building"></i></span><span>Diteruskan ke Pusat</span></span>
+              <strong class="report-summary-count"><span class="report-skeleton-line" style="display:inline-block;width:2ch;height:1em;margin:0;vertical-align:middle;"></span></strong>
+              <span class="report-summary-percent"><span class="report-skeleton-line" style="display:inline-block;width:4ch;height:1em;margin:0;vertical-align:middle;"></span></span>
+            </div>
+            <div class="report-summary-item summary-blue" aria-hidden="true">
+              <span class="report-summary-item-head"><span class="report-summary-icon"><i class="fa-solid fa-screwdriver-wrench"></i></span><span>Dalam Perbaikan</span></span>
+              <strong class="report-summary-count"><span class="report-skeleton-line" style="display:inline-block;width:2ch;height:1em;margin:0;vertical-align:middle;"></span></strong>
+              <span class="report-summary-percent"><span class="report-skeleton-line" style="display:inline-block;width:4ch;height:1em;margin:0;vertical-align:middle;"></span></span>
+            </div>
+            <div class="report-summary-item summary-tosca" aria-hidden="true">
+              <span class="report-summary-item-head"><span class="report-summary-icon"><i class="fa-solid fa-image"></i></span><span>Menunggu Review Hasil</span></span>
+              <strong class="report-summary-count"><span class="report-skeleton-line" style="display:inline-block;width:2ch;height:1em;margin:0;vertical-align:middle;"></span></strong>
+              <span class="report-summary-percent"><span class="report-skeleton-line" style="display:inline-block;width:4ch;height:1em;margin:0;vertical-align:middle;"></span></span>
+            </div>
+            <div class="report-summary-item summary-green" aria-hidden="true">
+              <span class="report-summary-item-head"><span class="report-summary-icon"><i class="fa-solid fa-circle-check"></i></span><span>Selesai</span></span>
+              <strong class="report-summary-count"><span class="report-skeleton-line" style="display:inline-block;width:2ch;height:1em;margin:0;vertical-align:middle;"></span></strong>
+              <span class="report-summary-percent"><span class="report-skeleton-line" style="display:inline-block;width:4ch;height:1em;margin:0;vertical-align:middle;"></span></span>
+            </div>
+            <div class="report-summary-item summary-red" aria-hidden="true">
+              <span class="report-summary-item-head"><span class="report-summary-icon"><i class="fa-solid fa-circle-xmark"></i></span><span>Ditolak</span></span>
+              <strong class="report-summary-count"><span class="report-skeleton-line" style="display:inline-block;width:2ch;height:1em;margin:0;vertical-align:middle;"></span></strong>
+              <span class="report-summary-percent"><span class="report-skeleton-line" style="display:inline-block;width:4ch;height:1em;margin:0;vertical-align:middle;"></span></span>
+            </div>
+          </div>
+          <div class="report-summary-error hidden" id="ringkasanError">
+            <p id="ringkasanErrorMessage">Gagal memuat ringkasan laporan.</p>
+            <button type="button" class="btn btn-ghost" id="ringkasanRetry">Coba lagi</button>
+          </div>
+        </section>
+
+        <section class="glass-card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Filter Laporan</h2>
+              <p class="card-subtitle">Pilih periode dan kriteria laporan yang ingin ditampilkan.</p>
+            </div>
+          </div>
+          <div class="filter-pills" role="group" aria-label="Pilih rentang tanggal">
+            <button type="button" class="filter-pill" data-stat-preset="7">7 hari</button>
+            <button type="button" class="filter-pill" data-stat-preset="30">30 hari</button>
+            <button type="button" class="filter-pill" data-stat-preset="month">Bulan ini</button>
+            <button type="button" class="filter-pill" data-stat-preset="all">Semua</button>
+          </div>
+          <div class="report-filter-grid">
+            <label class="filter-field">
+              <span class="form-label">Dari tanggal</span>
+              <input type="date" id="statFilterFrom" class="glass-input" />
+            </label>
+            <label class="filter-field">
+              <span class="form-label">Sampai tanggal</span>
+              <input type="date" id="statFilterTo" class="glass-input" />
+            </label>
+            <label class="filter-field">
+              <span class="form-label">Kategori</span>
+              <select id="statFilterCategory" class="glass-input">
+                <option value="">Semua kategori</option>
+              </select>
+            </label>
+            <label class="filter-field">
+              <span class="form-label">Ruangan</span>
+              <select id="statFilterRoom" class="glass-input">
+                <option value="">Semua ruangan</option>
+              </select>
+            </label>
+            <label class="filter-field">
+              <span class="form-label">Status</span>
+              <select id="statFilterStatus" class="glass-input">
+                <option value="">Semua status</option>
+              </select>
+            </label>
+            <div class="filter-actions">
+              <button type="button" class="btn stat-filter-apply" id="statFilterApply">Terapkan</button>
+              <button type="button" class="btn btn-ghost" id="statFilterReset">Reset</button>
+            </div>
+          </div>
+          <p class="filter-result filter-error hidden" id="statFilterError" role="alert"></p>
+          <p class="filter-result" id="statFilterResult" aria-live="polite"></p>
+        </section>
+
+        <section class="glass-card chart-card combined-chart-card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Grafik Laporan</h2>
+              <p class="card-subtitle">Jumlah laporan dan jenis fasilitas yang dilaporkan sesuai filter yang dipilih.</p>
+            </div>
+          </div>
+          <div class="chart-panels">
+            <div class="chart-panel">
+              <h3 class="chart-panel-title">Jumlah Laporan per Periode</h3>
+              <p class="card-subtitle" id="statChartTrendSubtitle"></p>
+              <div class="chart-canvas-wrap">
+                <canvas id="trenChart"></canvas>
+              </div>
+            </div>
+            <div class="chart-panel">
+              <h3 class="chart-panel-title">Laporan Berdasarkan Kategori</h3>
+              <p class="card-subtitle">Distribusi jenis fasilitas pada periode terpilih</p>
+              <div class="chart-canvas-wrap">
+                <canvas id="kategoriChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TABEL RANKING -->
+        <section class="glass-card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Laporan Terbanyak per Lokasi</h2>
+              <p class="card-subtitle">Pemetaan prioritas pemeliharaan ruangan</p>
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width: 80px;">No</th>
+                  <th style="width: 60%;">Lokasi</th> <!-- Paksa lokasi ambil 60% lebar tabel -->
+                  <th style="text-align: right; width: 200px; padding-right: 24px;">Jumlah Laporan</th>
+                </tr>
+              </thead>
+              <tbody id="rankingTableBody">
+                <!-- Diisi via JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Chart.js khusus halaman statistik -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="verifikator.js"></script>
+</body>
+
+</html>
